@@ -35,23 +35,23 @@ export function FlashcardView({ vocabulary, onComplete }: FlashcardViewProps) {
   return (
     <div className="flex flex-col h-full p-6 md:p-10 space-y-10 items-center justify-center">
       <div className="text-center space-y-2">
-        <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4 text-primary">
+        <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 text-green-600">
           <Sparkles className="w-8 h-8" />
         </div>
-        <h2 className="text-2xl font-bold font-headline">New Vocabulary</h2>
-        <p className="text-muted-foreground">Word {currentIndex + 1} of {vocabulary.length}</p>
+        <h2 className="text-2xl font-bold font-headline">Paso 3: Memoria</h2>
+        <p className="text-muted-foreground">Memoriza estas palabras clave de la historia. Palabra {currentIndex + 1} de {vocabulary.length}</p>
       </div>
 
       <div className="w-full max-w-sm">
         <div 
           className={cn(
             "relative h-80 w-full rounded-3xl border-2 border-dashed border-blue-200 bg-white shadow-lg p-8 flex flex-col items-center justify-center text-center space-y-6 transition-all cursor-pointer group hover:border-primary",
-            showTranslation ? "bg-blue-50/50" : ""
+            showTranslation ? "bg-green-50/30 border-green-200" : ""
           )}
           onClick={() => setShowTranslation(!showTranslation)}
         >
           <div className="absolute top-4 right-4 text-xs font-bold text-primary/40 uppercase tracking-widest">
-            {showTranslation ? "Spanish" : "English"}
+            {showTranslation ? "Español" : "Inglés"}
           </div>
 
           {!showTranslation ? (
@@ -63,7 +63,7 @@ export function FlashcardView({ vocabulary, onComplete }: FlashcardViewProps) {
                 className="rounded-full gap-2"
                 onClick={(e) => { e.stopPropagation(); playAudio(card.word); }}
               >
-                <Volume2 className="w-4 h-4" /> Listen
+                <Volume2 className="w-4 h-4" /> Escuchar
               </Button>
             </div>
           ) : (
@@ -76,7 +76,7 @@ export function FlashcardView({ vocabulary, onComplete }: FlashcardViewProps) {
           )}
 
           <div className="absolute bottom-6 flex items-center gap-2 text-xs text-muted-foreground font-bold uppercase">
-            <Languages className="w-3 h-3" /> Tap to flip card
+            <Languages className="w-3 h-3" /> Toca para ver traducción
           </div>
         </div>
       </div>
@@ -85,9 +85,9 @@ export function FlashcardView({ vocabulary, onComplete }: FlashcardViewProps) {
         <Button 
           onClick={nextCard}
           size="lg"
-          className="bg-primary hover:bg-primary/90 gap-2 px-10"
+          className="bg-primary hover:bg-primary/90 gap-2 px-10 rounded-full h-14"
         >
-          {currentIndex < vocabulary.length - 1 ? "Next Word" : "Ready to Practice"} 
+          {currentIndex < vocabulary.length - 1 ? "Siguiente Palabra" : "¡Listo para Practicar!"} 
           <ArrowRight className="w-4 h-4" />
         </Button>
       </div>

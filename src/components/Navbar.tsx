@@ -28,9 +28,9 @@ export function Navbar() {
         </Link>
 
         <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-          <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-          <Link href="/stories" className="hover:text-primary transition-colors">Stories</Link>
-          <Link href="/dashboard" className="hover:text-primary transition-colors">My Progress</Link>
+          <Link href="/" className="hover:text-primary transition-colors">Inicio</Link>
+          <Link href="/stories" className="hover:text-primary transition-colors">Historias</Link>
+          <Link href="/dashboard" className="hover:text-primary transition-colors">Mi Progreso</Link>
         </div>
 
         <div className="flex items-center gap-4">
@@ -48,32 +48,32 @@ export function Navbar() {
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
                     <p className="text-sm font-medium leading-none">Jane Doe</p>
-                    <p className="text-xs leading-none text-muted-foreground">Level: A1 Learner</p>
+                    <p className="text-xs leading-none text-muted-foreground">Nivel: A1 Principiante</p>
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
                   <Link href="/dashboard">
                     <Trophy className="mr-2 h-4 w-4" />
-                    <span>Stats & Progress</span>
+                    <span>Estadísticas y Logros</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link href="/profile">
                     <User className="mr-2 h-4 w-4" />
-                    <span>Profile Settings</span>
+                    <span>Mi Perfil</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => setIsLoggedIn(false)}>
-                  Log out
+                  Cerrar Sesión
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
             <Button onClick={() => setIsLoggedIn(true)} className="gap-2 bg-primary hover:bg-primary/90">
               <LogIn className="w-4 h-4" />
-              Sign In with Google
+              Entrar con Google
             </Button>
           )}
         </div>
