@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
@@ -7,16 +6,14 @@ import { useState, useEffect } from "react";
 import { StoryView } from "@/components/story/StoryView";
 import { QuizView } from "@/components/story/QuizView";
 import { FlashcardView } from "@/components/story/FlashcardView";
-import { ShadowingView } from "@/components/story/ShadowingView";
-import { OutputView } from "@/components/story/OutputView";
 import { ExamView } from "@/components/story/ExamView";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, Info } from "lucide-react";
+import { ChevronLeft, Info, Trophy, Headphones, Eye, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-type StoryState = 'reading' | 'vocabulary' | 'shadowing' | 'quiz' | 'output' | 'exam';
+type StoryState = 'fase1' | 'fase2' | 'fase3' | 'flashcards' | 'exam';
 
 export default function StoryPlayerPage() {
   const { id } = useParams();
@@ -24,7 +21,7 @@ export default function StoryPlayerPage() {
   const story = STORIES.find(s => s.id === id);
   
   const [currentSegmentIndex, setCurrentSegmentIndex] = useState(0);
-  const [currentStep, setCurrentStep] = useState<StoryState>('reading');
+  const [currentStep, setCurrentStep] = useState<StoryState>('fase1');
   const [progress, setProgress] = useState(0);
 
   if (!story) return (
@@ -37,119 +34,90 @@ export default function StoryPlayerPage() {
   );
 
   const currentSegment = story.segments[currentSegmentIndex];
-  const steps: StoryState[] = ['reading', 'vocabulary', 'shadowing', 'quiz', 'output'];
-  const stepLabels = ['Lectura', 'Vocabulario', 'Habla', 'Prueba', 'Expresión'];
+  const steps: StoryState[] = ['fase1', 'fase2', 'fase3', 'flashcards', 'exam'];
+  const stepLabels = ['Visual', 'Colores', 'Audio', 'Tarjetas', 'Examen'];
+  const stepIcons = [Eye, Sparkles, Headphones, Trophy, Trophy];
   
   useEffect(() => {
-    const totalStepsPerSegment = steps.length;
-    const totalSegments = story.segments.length;
     const currentStepIndex = steps.indexOf(currentStep);
-    
-    if (currentStep === 'exam') {
-      setProgress(100);
-    } else {
-      const segmentBase = (currentSegmentIndex / totalSegments) * 100;
-      const stepValue = (currentStepIndex / totalStepsPerSegment) * (100 / totalSegments);
-      setProgress(segmentBase + stepValue);
-    }
-  }, [currentStep, currentSegmentIndex, story.segments.length]);
+    const totalSteps = steps.length;
+    setProgress((currentStepIndex / (totalSteps - 1)) * 100);
+  }, [currentStep]);
 
   const handleNextStep = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (currentStep === 'reading') setCurrentStep('vocabulary');
-    else if (currentStep === 'vocabulary') setCurrentStep('shadowing');
-    else if (currentStep === 'shadowing') setCurrentStep('quiz');
-    else if (currentStep === 'quiz') setCurrentStep('output');
-    else if (currentStep === 'output') {
+    const currentIndex = steps.indexOf(currentStep);
+    if (currentIndex < steps.length - 1) {
+      setCurrentStep(steps[currentIndex + 1]);
+    } else {
+      // If we finished the exam for this segment, and there are more segments...
       if (currentSegmentIndex < story.segments.length - 1) {
         setCurrentSegmentIndex(prev => prev + 1);
-        setCurrentStep('reading');
+        setCurrentStep('fase1');
       } else {
-        setCurrentStep('exam');
+        // Story complete
       }
     }
   };
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-20">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between px-2">
         <Link href="/stories">
-          <Button variant="ghost" size="sm" className="gap-2 text-slate-500 hover:text-primary hover:bg-primary/5 rounded-full">
-            <ChevronLeft className="w-4 h-4" /> Volver a la Biblioteca
+          <Button variant="ghost" size="sm" className="gap-2 text-slate-500 hover:text-primary rounded-full">
+            <ChevronLeft className="w-4 h-4" /> Salir
           </Button>
         </Link>
-        <div className="text-right hidden sm:block">
-          <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-black mb-1">Tu Progreso</p>
-          <div className="flex items-center gap-3 w-48 md:w-64">
-            <Progress value={progress} className="h-2 bg-blue-100" />
-            <span className="text-sm font-black text-primary min-w-[3rem]">{Math.round(progress)}%</span>
+        <div className="flex flex-col items-end gap-1">
+          <span className="text-[10px] font-black uppercase text-slate-400">Progreso de la Lección</span>
+          <div className="flex items-center gap-3 w-40 md:w-56">
+            <Progress value={progress} className="h-2 bg-slate-100" />
+            <span className="text-xs font-black text-primary">{Math.round(progress)}%</span>
           </div>
         </div>
       </div>
 
-      <div className="bg-white rounded-[2rem] border border-blue-100 shadow-xl shadow-blue-900/5 min-h-[650px] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
-        {/* Paso a paso visual */}
-        <div className="flex border-b border-blue-50 bg-slate-50/30 overflow-x-auto no-scrollbar">
+      <div className="bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-blue-900/10 min-h-[600px] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
+        {/* Navegador de Fases */}
+        <div className="flex border-b border-slate-50 bg-slate-50/50">
           {steps.map((step, idx) => {
             const isActive = currentStep === step;
             const isCompleted = steps.indexOf(currentStep) > idx;
+            const Icon = stepIcons[idx];
             return (
               <div 
                 key={step} 
                 className={cn(
-                  "flex-1 min-w-[80px] py-4 text-[10px] font-black uppercase text-center transition-all relative border-r border-blue-50 last:border-0",
-                  isActive ? 'bg-primary text-white shadow-inner' : '',
-                  isCompleted ? 'text-primary bg-white/50' : !isActive ? 'text-slate-300' : ''
+                  "flex-1 py-4 text-[10px] font-black uppercase text-center transition-all relative",
+                  isActive ? 'bg-white text-primary' : isCompleted ? 'text-green-500' : 'text-slate-300'
                 )}
               >
                 <div className="flex flex-col items-center gap-1">
-                  <span className={cn(
-                    "w-5 h-5 rounded-full flex items-center justify-center text-[8px] border-2",
-                    isActive ? "border-white" : isCompleted ? "border-primary bg-primary text-white" : "border-slate-200"
-                  )}>
-                    {idx + 1}
-                  </span>
+                  <Icon className={cn("w-4 h-4 mb-1", isActive ? "text-primary" : "")} />
                   <span className="hidden xs:inline">{stepLabels[idx]}</span>
                 </div>
                 {isActive && (
-                  <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-primary rotate-45" />
+                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-primary" />
                 )}
               </div>
             );
           })}
         </div>
 
-        {/* Contenido Dinámico */}
+        {/* Contenido según Fase */}
         <div className="flex-1 flex flex-col bg-white">
-          {currentStep === 'reading' && (
+          {(currentStep === 'fase1' || currentStep === 'fase2' || currentStep === 'fase3') && (
             <StoryView 
               segment={currentSegment} 
               onComplete={handleNextStep} 
+              phase={currentStep === 'fase1' ? 1 : currentStep === 'fase2' ? 2 : 3}
               segmentNumber={currentSegmentIndex + 1}
               totalSegments={story.segments.length}
             />
           )}
-          {currentStep === 'vocabulary' && (
+          {currentStep === 'flashcards' && (
             <FlashcardView 
               vocabulary={currentSegment.vocabulary} 
-              onComplete={handleNextStep} 
-            />
-          )}
-          {currentStep === 'shadowing' && (
-            <ShadowingView 
-              content={currentSegment.content} 
-              onComplete={handleNextStep} 
-            />
-          )}
-          {currentStep === 'quiz' && (
-            <QuizView 
-              questions={currentSegment.questions} 
-              onComplete={handleNextStep} 
-            />
-          )}
-          {currentStep === 'output' && (
-            <OutputView 
-              segmentId={currentSegment.id}
               onComplete={handleNextStep} 
             />
           )}
@@ -162,9 +130,9 @@ export default function StoryPlayerPage() {
         </div>
       </div>
       
-      <div className="flex items-center gap-2 text-xs text-muted-foreground justify-center p-4 bg-slate-50 rounded-2xl border border-dashed border-blue-100 italic">
-        <Info className="w-3 h-3 text-primary" />
-        Sigue el flujo Vindex: Escucha, Memoriza, Pronuncia, Comprende y Exprésate.
+      <div className="flex items-center gap-3 text-xs text-slate-500 justify-center p-5 bg-blue-50/50 rounded-2xl border border-blue-100 italic">
+        <Info className="w-4 h-4 text-primary" />
+        Esta metodología te ayuda a pasar del reconocimiento visual a la comprensión auditiva total.
       </div>
     </div>
   );

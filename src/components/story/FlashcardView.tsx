@@ -19,7 +19,7 @@ export function FlashcardView({ vocabulary, onComplete }: FlashcardViewProps) {
   const playAudio = (text: string) => {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "en-US";
-    utterance.rate = 0.9;
+    utterance.rate = 0.8;
     window.speechSynthesis.speak(utterance);
   };
 
@@ -33,62 +33,62 @@ export function FlashcardView({ vocabulary, onComplete }: FlashcardViewProps) {
   };
 
   return (
-    <div className="flex flex-col h-full p-6 md:p-10 space-y-10 items-center justify-center">
+    <div className="flex flex-col h-full p-6 md:p-10 space-y-10 items-center justify-center animate-in fade-in duration-500">
       <div className="text-center space-y-2">
-        <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 text-green-600">
+        <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 text-primary">
           <Sparkles className="w-8 h-8" />
         </div>
-        <h2 className="text-2xl font-bold font-headline">Paso 3: Memoria</h2>
-        <p className="text-muted-foreground">Memoriza estas palabras clave de la historia. Palabra {currentIndex + 1} de {vocabulary.length}</p>
+        <h2 className="text-2xl font-bold font-headline">Fase 4: Flashcards</h2>
+        <p className="text-muted-foreground">Repasemos las frases clave. Frase {currentIndex + 1} de {vocabulary.length}</p>
       </div>
 
-      <div className="w-full max-w-sm">
+      <div className="w-full max-w-lg">
         <div 
           className={cn(
-            "relative h-80 w-full rounded-3xl border-2 border-dashed border-blue-200 bg-white shadow-lg p-8 flex flex-col items-center justify-center text-center space-y-6 transition-all cursor-pointer group hover:border-primary",
-            showTranslation ? "bg-green-50/30 border-green-200" : ""
+            "relative h-64 w-full rounded-[2.5rem] border-4 border-slate-100 bg-white shadow-xl p-10 flex flex-col items-center justify-center text-center space-y-6 transition-all cursor-pointer group hover:border-primary/20",
+            showTranslation ? "bg-primary/5" : ""
           )}
           onClick={() => setShowTranslation(!showTranslation)}
         >
-          <div className="absolute top-4 right-4 text-xs font-bold text-primary/40 uppercase tracking-widest">
-            {showTranslation ? "Español" : "Inglés"}
+          <div className="absolute top-6 right-8 text-[10px] font-black text-primary/30 uppercase tracking-widest">
+            {showTranslation ? "Traducción" : "Original"}
           </div>
 
           {!showTranslation ? (
-            <div className="space-y-4">
-              <h3 className="text-4xl font-bold text-primary">{card.word}</h3>
+            <div className="space-y-6">
+              <h3 className="text-3xl font-bold text-slate-800">{card.phrase}</h3>
               <Button 
                 variant="secondary" 
                 size="sm" 
-                className="rounded-full gap-2"
-                onClick={(e) => { e.stopPropagation(); playAudio(card.word); }}
+                className="rounded-full gap-2 bg-primary/10 text-primary hover:bg-primary/20"
+                onClick={(e) => { e.stopPropagation(); playAudio(card.phrase); }}
               >
-                <Volume2 className="w-4 h-4" /> Escuchar
+                <Volume2 className="w-4 h-4" /> Escuchar frase
               </Button>
             </div>
           ) : (
-            <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300">
-              <h3 className="text-4xl font-bold text-accent">{card.translation}</h3>
-              <div className="text-sm italic text-muted-foreground border-t pt-4">
+            <div className="space-y-6 animate-in fade-in zoom-in-95 duration-300">
+              <h3 className="text-3xl font-bold text-primary">{card.translation}</h3>
+              <div className="text-sm italic text-slate-500 max-w-xs mx-auto">
                 "{card.example}"
               </div>
             </div>
           )}
 
-          <div className="absolute bottom-6 flex items-center gap-2 text-xs text-muted-foreground font-bold uppercase">
-            <Languages className="w-3 h-3" /> Toca para ver traducción
+          <div className="absolute bottom-6 flex items-center gap-2 text-[10px] text-slate-400 font-black uppercase">
+            <Languages className="w-3 h-3" /> Toca para girar la tarjeta
           </div>
         </div>
       </div>
 
-      <div className="flex justify-end w-full max-w-sm">
+      <div className="flex justify-center w-full">
         <Button 
           onClick={nextCard}
           size="lg"
-          className="bg-primary hover:bg-primary/90 gap-2 px-10 rounded-full h-14"
+          className="bg-primary hover:bg-primary/90 gap-2 px-12 rounded-full h-14 font-bold shadow-xl shadow-primary/20"
         >
-          {currentIndex < vocabulary.length - 1 ? "Siguiente Palabra" : "¡Listo para Practicar!"} 
-          <ArrowRight className="w-4 h-4" />
+          {currentIndex < vocabulary.length - 1 ? "Siguiente Frase" : "¡Ir al Examen Final!"} 
+          <ArrowRight className="w-5 h-5" />
         </Button>
       </div>
     </div>
