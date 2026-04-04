@@ -21,7 +21,6 @@ export function StoryView({ segment, onComplete, phase, segmentNumber, totalSegm
   const [isFinished, setIsFinished] = useState(false);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
-  // Split content into words for individual highlighting
   const words = useMemo(() => segment.content.split(/\s+/), [segment.content]);
 
   const togglePlayback = () => {
@@ -36,14 +35,13 @@ export function StoryView({ segment, onComplete, phase, segmentNumber, totalSegm
       
       utterance.onboundary = (event) => {
         if (event.name === 'word') {
-          // Find which word index we are at based on charIndex
           let charCount = 0;
           for (let i = 0; i < words.length; i++) {
             if (charCount >= event.charIndex) {
               setActiveWordIndex(i);
               break;
             }
-            charCount += words[i].length + 1; // +1 for space
+            charCount += words[i].length + 1;
           }
         }
       };
@@ -65,15 +63,15 @@ export function StoryView({ segment, onComplete, phase, segmentNumber, totalSegm
   }, []);
 
   const getWordColor = (word: string): string => {
-    if (phase !== 2) return "";
+    // En Fase 1 mostramos colores siempre para palabras clave
     const cleanWord = word.replace(/[.,!?;:]/g, "").toLowerCase();
     const keyword = segment.keywords.find(k => k.word.toLowerCase() === cleanWord);
     return keyword ? keyword.color : "";
   };
 
   const phaseLabels = [
-    "Fase 1: Historia con Imágenes y Subtítulos",
-    "Fase 2: Historia con Subtítulos Coloreados",
+    "Fase 1: Escucha con Subtítulos Dinámicos",
+    "Fase 2: Reto Auditivo (Solo Audio)",
     "Fase 3: Solo Audio e Imágenes"
   ];
 
@@ -81,7 +79,7 @@ export function StoryView({ segment, onComplete, phase, segmentNumber, totalSegm
     <div className="flex flex-col h-full p-6 md:p-10 space-y-8 animate-in fade-in duration-500">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold font-headline text-primary">{phaseLabels[phase - 1]}</h2>
+          <h2 className="text-xl font-bold font-headline text-primary">{phaseLabels[phase === 1 ? 0 : 1]}</h2>
           <p className="text-xs text-muted-foreground uppercase tracking-widest font-black">Segmento {segmentNumber} de {totalSegments}</p>
         </div>
         <div className="flex gap-2">
@@ -108,8 +106,8 @@ export function StoryView({ segment, onComplete, phase, segmentNumber, totalSegm
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         
-        {/* Overlay para Fase 1 y 2 */}
-        {phase !== 3 && (
+        {/* Subtítulos dinámicos siempre visibles en Fase 1 */}
+        {phase === 1 && (
           <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-8 pt-20">
             <div className="flex flex-wrap justify-center gap-x-2 gap-y-1">
               {words.map((word, idx) => (
@@ -128,10 +126,13 @@ export function StoryView({ segment, onComplete, phase, segmentNumber, totalSegm
           </div>
         )}
 
-        {/* Overlay para Fase 3 (Solo Audio) */}
-        {phase === 3 && isPlaying && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/10 backdrop-blur-[2px]">
-             <div className="bg-white/90 p-6 rounded-full shadow-2xl animate-bounce">
+        {/* Fase 2 (Auditiva): Ocultamos texto */}
+        {phase === 3 && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/5 backdrop-blur-[1px]">
+             <div className={cn(
+               "bg-white/90 p-6 rounded-full shadow-2xl transition-all",
+               isPlaying ? "animate-bounce scale-110" : "scale-100"
+             )}>
                 <Volume2 className="w-12 h-12 text-primary" />
              </div>
           </div>
@@ -140,9 +141,8 @@ export function StoryView({ segment, onComplete, phase, segmentNumber, totalSegm
 
       <div className="bg-slate-50 p-6 rounded-2xl border border-dashed border-slate-200 text-center">
          <p className="text-sm text-slate-500 italic">
-           {phase === 1 && "Fíjate en el texto mientras escuchas la pronunciación clara."}
-           {phase === 2 && "Las palabras en color son claves para entender esta historia."}
-           {phase === 3 && "¡Cierra los ojos e intenta visualizar la escena solo con el audio!"}
+           {phase === 1 && "Fíjate en las palabras coloreadas mientras escuchas la pronunciación."}
+           {phase === 3 && "Ahora intenta entender todo sin ayuda del texto. ¡Confía en tu oído!"}
          </p>
       </div>
 
@@ -153,7 +153,7 @@ export function StoryView({ segment, onComplete, phase, segmentNumber, totalSegm
           setActiveWordIndex(null);
           togglePlayback();
         }}>
-          <RefreshCcw className="w-4 h-4" /> Repetir Fase
+          <RefreshCcw className="w-4 h-4" /> Reiniciar
         </Button>
         
         <Button 
@@ -161,7 +161,7 @@ export function StoryView({ segment, onComplete, phase, segmentNumber, totalSegm
           onClick={onComplete} 
           className="bg-primary hover:bg-primary/90 gap-2 px-10 rounded-full h-14 font-bold shadow-lg shadow-primary/20"
         >
-          {isFinished ? "Continuar" : "Saltar Fase"} <ArrowRight className="w-5 h-5" />
+          {isFinished ? "Siguiente Paso" : "Saltar Paso"} <ArrowRight className="w-5 h-5" />
         </Button>
       </div>
     </div>

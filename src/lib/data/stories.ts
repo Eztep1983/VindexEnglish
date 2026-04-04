@@ -73,5 +73,37 @@ export const STORIES: Story[] = [
         ]
       }
     ]
+  },
+  {
+    id: 'the-surprise-party',
+    title: 'The Surprise Party',
+    description: 'Aprende vocabulario de celebraciones y comida en esta divertida historia.',
+    level: 'A1',
+    thumbnail: getImg('story-3'),
+    segments: [
+      {
+        id: 's3-1',
+        title: 'Secret Plans',
+        content: 'It is Maria\'s birthday. Her friends are at her house. They have a big cake. There are many balloons in the room. Surprise!',
+        imageUrl: getImg('story-3'),
+        keywords: [
+          { word: 'birthday', color: 'text-pink-500' },
+          { word: 'cake', color: 'text-yellow-600' },
+          { word: 'balloons', color: 'text-purple-500' }
+        ],
+        questions: [
+          {
+            id: 'q4',
+            type: 'yesno',
+            text: 'Is it Maria\'s birthday?',
+            correctAnswer: 'Yes'
+          }
+        ],
+        vocabulary: [
+          { id: 'v5', phrase: 'Surprise party', translation: 'Fiesta sorpresa', example: 'We have a surprise party for her.' },
+          { id: 'v6', phrase: 'Many balloons', translation: 'Muchos globos', example: 'There are many balloons here.' }
+        ]
+      }
+    ]
   }
 ];
