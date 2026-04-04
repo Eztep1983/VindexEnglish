@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
@@ -6,14 +7,15 @@ import { useState, useEffect } from "react";
 import { StoryView } from "@/components/story/StoryView";
 import { QuizView } from "@/components/story/QuizView";
 import { FlashcardView } from "@/components/story/FlashcardView";
+import { ShadowingView } from "@/components/story/ShadowingView";
 import { ExamView } from "@/components/story/ExamView";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, Info, Trophy, Headphones, Eye, Sparkles, HelpCircle } from "lucide-react";
+import { ChevronLeft, Info, Trophy, Headphones, Eye, Sparkles, HelpCircle, Mic } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-type StoryState = 'fase1' | 'fase2' | 'flashcards' | 'quiz' | 'exam';
+type StoryState = 'visual' | 'audio' | 'flashcards' | 'shadowing' | 'quiz' | 'result';
 
 export default function StoryPlayerPage() {
   const { id } = useParams();
@@ -21,7 +23,7 @@ export default function StoryPlayerPage() {
   const story = STORIES.find(s => s.id === id);
   
   const [currentSegmentIndex, setCurrentSegmentIndex] = useState(0);
-  const [currentStep, setCurrentStep] = useState<StoryState>('fase1');
+  const [currentStep, setCurrentStep] = useState<StoryState>('visual');
   const [progress, setProgress] = useState(0);
 
   if (!story) return (
@@ -34,15 +36,18 @@ export default function StoryPlayerPage() {
   );
 
   const currentSegment = story.segments[currentSegmentIndex];
-  const steps: StoryState[] = ['fase1', 'fase2', 'flashcards', 'quiz', 'exam'];
-  const stepLabels = ['Visual', 'Audio', 'Tarjetas', 'Preguntas', 'Resultado'];
-  const stepIcons = [Eye, Headphones, Sparkles, HelpCircle, Trophy];
+  const steps: StoryState[] = ['visual', 'audio', 'flashcards', 'shadowing', 'quiz', 'result'];
+  const stepLabels = ['Visual', 'Audio', 'Tarjetas', 'Shadowing', 'Preguntas', 'Resultado'];
+  const stepIcons = [Eye, Headphones, Sparkles, Mic, HelpCircle, Trophy];
   
   useEffect(() => {
     const currentStepIndex = steps.indexOf(currentStep);
     const totalSteps = steps.length;
-    setProgress((currentStepIndex / (totalSteps - 1)) * 100);
-  }, [currentStep]);
+    // Progreso basado en el paso actual y el segmento actual
+    const segmentProgress = (currentSegmentIndex / story.segments.length) * 100;
+    const stepProgressInSegment = (currentStepIndex / steps.length) * (100 / story.segments.length);
+    setProgress(Math.round(segmentProgress + stepProgressInSegment));
+  }, [currentStep, currentSegmentIndex, story.segments.length]);
 
   const handleNextStep = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -53,9 +58,10 @@ export default function StoryPlayerPage() {
       // Si terminamos el examen de este segmento...
       if (currentSegmentIndex < story.segments.length - 1) {
         setCurrentSegmentIndex(prev => prev + 1);
-        setCurrentStep('fase1');
+        setCurrentStep('visual');
       } else {
         // Historia completa
+        setCurrentStep('result');
       }
     }
   };
@@ -69,10 +75,10 @@ export default function StoryPlayerPage() {
           </Button>
         </Link>
         <div className="flex flex-col items-end gap-1">
-          <span className="text-[10px] font-black uppercase text-slate-400">Progreso del Estudiante</span>
+          <span className="text-[10px] font-black uppercase text-slate-400">Tu Progreso Vindex</span>
           <div className="flex items-center gap-3 w-40 md:w-56">
             <Progress value={progress} className="h-2 bg-slate-100" />
-            <span className="text-xs font-black text-primary">{Math.round(progress)}%</span>
+            <span className="text-xs font-black text-primary">{progress}%</span>
           </div>
         </div>
       </div>
@@ -106,11 +112,20 @@ export default function StoryPlayerPage() {
 
         {/* Contenido según Paso */}
         <div className="flex-1 flex flex-col bg-white">
-          {(currentStep === 'fase1' || currentStep === 'fase2') && (
+          {currentStep === 'visual' && (
             <StoryView 
               segment={currentSegment} 
               onComplete={handleNextStep} 
-              phase={currentStep === 'fase1' ? 1 : 3}
+              phase={1}
+              segmentNumber={currentSegmentIndex + 1}
+              totalSegments={story.segments.length}
+            />
+          )}
+          {currentStep === 'audio' && (
+            <StoryView 
+              segment={currentSegment} 
+              onComplete={handleNextStep} 
+              phase={3} // Fase 3 en StoryView es solo audio
               segmentNumber={currentSegmentIndex + 1}
               totalSegments={story.segments.length}
             />
@@ -121,13 +136,19 @@ export default function StoryPlayerPage() {
               onComplete={handleNextStep} 
             />
           )}
+          {currentStep === 'shadowing' && (
+            <ShadowingView 
+              content={currentSegment.content} 
+              onComplete={handleNextStep} 
+            />
+          )}
           {currentStep === 'quiz' && (
             <QuizView 
               questions={currentSegment.questions} 
               onComplete={handleNextStep} 
             />
           )}
-          {currentStep === 'exam' && (
+          {currentStep === 'result' && (
             <ExamView 
               storyTitle={story.title} 
               onFinish={() => router.push('/dashboard')} 
@@ -138,7 +159,7 @@ export default function StoryPlayerPage() {
       
       <div className="flex items-center gap-3 text-xs text-slate-500 justify-center p-5 bg-blue-50/50 rounded-2xl border border-blue-100 italic">
         <Info className="w-4 h-4 text-primary" />
-        Esta metodología está optimizada para que conectes lo que ves con lo que escuchas.
+        Cada paso está diseñado para que tu cerebro absorba el inglés de forma natural.
       </div>
     </div>
   );
