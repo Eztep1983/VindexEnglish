@@ -17,6 +17,17 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 
+// Componente del nuevo Logo Vindex (Águila con Estrellas)
+const VindexLogo = () => (
+  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-white">
+    <path d="M50 25L54 40H68L56 48L60 62L50 53L40 62L44 48L32 40H46L50 25Z" fill="currentColor" />
+    <path d="M20 50C20 33.4 33.4 20 50 20C66.6 20 80 33.4 80 50C80 66.6 66.6 80 50 80C33.4 80 20 66.6 20 50ZM50 22C34.5 22 22 34.5 22 50C22 65.5 34.5 78 50 78C65.5 78 78 65.5 78 50C78 34.5 65.5 22 50 22Z" fill="currentColor" fillOpacity="0.5" />
+    {/* Representación simplificada de las alas del águila */}
+    <path d="M35 45Q15 35 10 60Q25 55 35 45Z" fill="currentColor" />
+    <path d="M65 45Q85 35 90 60Q75 55 65 45Z" fill="currentColor" />
+  </svg>
+);
+
 export function Navbar() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const pathname = usePathname();
@@ -31,10 +42,10 @@ export function Navbar() {
     <nav className="border-b bg-white/80 backdrop-blur-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-9 h-9 bg-primary rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 shadow-sm shadow-primary/20">
-            <BookOpen className="text-white w-5 h-5" />
+          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 shadow-sm shadow-primary/20 p-1">
+            <VindexLogo />
           </div>
-          <span className="text-xl font-bold tracking-tight text-primary font-headline">Vindex English</span>
+          <span className="text-xl font-bold tracking-tight text-primary font-headline hidden sm:inline">Vindex English</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-1">
@@ -104,7 +115,8 @@ export function Navbar() {
               className="gap-2 bg-primary hover:bg-primary/90 rounded-full px-6 h-10 shadow-md shadow-primary/20 font-bold"
             >
               <LogIn className="w-4 h-4" />
-              Entrar con Google
+              <span className="hidden xs:inline">Entrar con Google</span>
+              <span className="xs:hidden">Entrar</span>
             </Button>
           )}
         </div>

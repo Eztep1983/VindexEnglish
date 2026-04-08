@@ -1,3 +1,4 @@
+
 "use client";
 
 import { StorySegment } from "@/lib/types";
@@ -101,7 +102,7 @@ export function StoryView({ segment, onComplete, phase, segmentNumber, totalSegm
         </div>
       </div>
 
-      <div className="relative aspect-video w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-xl ring-2 md:ring-4 ring-slate-50">
+      <div className="relative aspect-video w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-xl ring-2 md:ring-4 ring-slate-50 bg-slate-100">
         <Image 
           src={segment.imageUrl} 
           alt={segment.title} 
@@ -109,16 +110,16 @@ export function StoryView({ segment, onComplete, phase, segmentNumber, totalSegm
           className="object-cover transition-transform duration-700"
         />
         
-        {/* Subtítulos dinámicos responsivos */}
+        {/* Subtítulos dinámicos adaptados a móvil */}
         {phase === 1 && (
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-4 md:p-8 pt-12 md:pt-20">
-            <div className="flex flex-wrap justify-center gap-x-1.5 md:gap-x-2 gap-y-0.5 md:gap-y-1">
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/80 to-transparent p-3 md:p-8 pt-10 md:pt-20">
+            <div className="flex flex-wrap justify-center gap-x-1 gap-y-0.5 md:gap-x-2 md:gap-y-1 max-w-[95%] mx-auto">
               {words.map((word, idx) => (
                 <span 
                   key={idx} 
                   className={cn(
-                    "text-sm sm:text-xl md:text-2xl lg:text-3xl font-bold transition-all duration-200",
-                    activeWordIndex === idx ? "text-yellow-400 scale-110 underline underline-offset-4" : "text-white",
+                    "text-[11px] leading-tight sm:text-xl md:text-2xl lg:text-3xl font-bold transition-all duration-200",
+                    activeWordIndex === idx ? "text-yellow-400 scale-110 underline underline-offset-2" : "text-white/90",
                     getWordColor(word)
                   )}
                 >
@@ -131,7 +132,7 @@ export function StoryView({ segment, onComplete, phase, segmentNumber, totalSegm
 
         {/* Fase 2 (Auditiva) */}
         {phase !== 1 && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/10 backdrop-blur-[2px]">
+          <div className="absolute inset-0 flex items-center justify-center bg-black/20 backdrop-blur-[2px]">
              <div className={cn(
                "bg-white/95 p-4 md:p-6 rounded-full shadow-2xl transition-all",
                isPlaying ? "animate-bounce scale-110" : "scale-100"
@@ -143,14 +144,14 @@ export function StoryView({ segment, onComplete, phase, segmentNumber, totalSegm
       </div>
 
       <div className="bg-slate-50 p-4 md:p-6 rounded-2xl border border-dashed border-slate-200 text-center">
-         <p className="text-xs md:text-sm text-slate-500 italic">
+         <p className="text-[10px] md:text-sm text-slate-500 italic">
            {phase === 1 && "Fíjate en las palabras clave mientras escuchas. El color te ayuda a memorizarlas."}
            {phase !== 1 && "Ahora cierra los ojos o enfócate en la imagen. ¡Confía en tu oído!"}
          </p>
       </div>
 
       <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-2">
-        <Button variant="ghost" className="gap-2 rounded-full w-full sm:w-auto" onClick={() => {
+        <Button variant="ghost" className="gap-2 rounded-full w-full sm:w-auto text-xs" onClick={() => {
           window.speechSynthesis.cancel();
           setIsPlaying(false);
           setActiveWordIndex(null);
@@ -162,7 +163,7 @@ export function StoryView({ segment, onComplete, phase, segmentNumber, totalSegm
         <Button 
           size="lg" 
           onClick={onComplete} 
-          className="bg-primary hover:bg-primary/90 gap-2 px-10 rounded-full h-12 md:h-14 font-bold shadow-lg shadow-primary/20 w-full sm:w-auto"
+          className="bg-primary hover:bg-primary/90 gap-2 px-10 rounded-full h-12 md:h-14 font-bold shadow-lg shadow-primary/20 w-full sm:w-auto text-sm"
         >
           {isFinished ? "Siguiente Paso" : "Saltar Paso"} <ArrowRight className="w-5 h-5" />
         </Button>
