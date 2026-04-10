@@ -33,6 +33,26 @@ export const STORIES: Story[] = [
             type: 'fillblank',
             text: 'Today is _______.',
             correctAnswer: 'Saturday'
+          },
+          {
+            id: 'q3',
+            type: 'mcq',
+            text: 'What is Alex moving?',
+            options: ['Boxes', 'Furniture', 'Books'],
+            correctAnswer: 'Boxes'
+          },
+          {
+            id: 'q4',
+            type: 'yesno',
+            text: 'Is it Friday today?',
+            correctAnswer: 'No'
+          },
+          {
+            id: 'q5',
+            type: 'mcq',
+            text: 'Where is the big truck?',
+            options: ['In the park', 'In the street', 'At the school'],
+            correctAnswer: 'In the street'
           }
         ],
         vocabulary: [
@@ -65,6 +85,32 @@ export const STORIES: Story[] = [
             type: 'yesno',
             text: 'Is it a cold day?',
             correctAnswer: 'No'
+          },
+          {
+            id: 'q4',
+            type: 'mcq',
+            text: 'Where is the woman sitting?',
+            options: ['On a bench', 'On the grass', 'In a chair'],
+            correctAnswer: 'On the grass'
+          },
+          {
+            id: 'q5',
+            type: 'fillblank',
+            text: 'Children are playing with a _______.',
+            correctAnswer: 'ball'
+          },
+          {
+            id: 'q6',
+            type: 'yesno',
+            text: 'Is the sun shining?',
+            correctAnswer: 'Yes'
+          },
+          {
+            id: 'q6b',
+            type: 'mcq',
+            text: 'What is the woman doing?',
+            options: ['Playing with a ball', 'Reading a book', 'Sleeping'],
+            correctAnswer: 'Reading a book'
           }
         ],
         vocabulary: [
@@ -93,10 +139,36 @@ export const STORIES: Story[] = [
         ],
         questions: [
           {
-            id: 'q4',
+            id: 'q7',
             type: 'yesno',
             text: 'Is it Maria\'s birthday?',
             correctAnswer: 'Yes'
+          },
+          {
+            id: 'q8',
+            type: 'mcq',
+            text: 'What do they have for Maria?',
+            options: ['A big cake', 'A small gift', 'Many pizzas'],
+            correctAnswer: 'A big cake'
+          },
+          {
+            id: 'q9',
+            type: 'fillblank',
+            text: 'There are many _______ in the room.',
+            correctAnswer: 'balloons'
+          },
+          {
+            id: 'q10',
+            type: 'mcq',
+            text: 'Where are Maria\'s friends?',
+            options: ['At the park', 'At her house', 'At school'],
+            correctAnswer: 'At her house'
+          },
+          {
+            id: 'q11',
+            type: 'yesno',
+            text: 'Is the cake small?',
+            correctAnswer: 'No'
           }
         ],
         vocabulary: [

@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -17,19 +16,18 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 
-// Componente del nuevo Logo Vindex (Águila con Estrellas)
+// Componente del Logo Vindex Oficial (Águila con Estrellas)
 const VindexLogo = () => (
   <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-white">
     <path d="M50 25L54 40H68L56 48L60 62L50 53L40 62L44 48L32 40H46L50 25Z" fill="currentColor" />
     <path d="M20 50C20 33.4 33.4 20 50 20C66.6 20 80 33.4 80 50C80 66.6 66.6 80 50 80C33.4 80 20 66.6 20 50ZM50 22C34.5 22 22 34.5 22 50C22 65.5 34.5 78 50 78C65.5 78 78 65.5 78 50C78 34.5 65.5 22 50 22Z" fill="currentColor" fillOpacity="0.5" />
-    {/* Representación simplificada de las alas del águila */}
     <path d="M35 45Q15 35 10 60Q25 55 35 45Z" fill="currentColor" />
     <path d="M65 45Q85 35 90 60Q75 55 65 45Z" fill="currentColor" />
   </svg>
 );
 
 export function Navbar() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(true); // Cambiado a true para mostrar a Esteban por defecto
   const pathname = usePathname();
 
   const navLinks = [
@@ -75,15 +73,15 @@ export function Navbar() {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-10 w-10 rounded-full border-2 border-accent/20 p-0 overflow-hidden hover:border-accent transition-colors">
                   <Avatar className="h-full w-full">
-                    <AvatarImage src="https://picsum.photos/seed/user/100/100" alt="User" />
-                    <AvatarFallback className="bg-primary/5 text-primary font-bold">JD</AvatarFallback>
+                    <AvatarImage src="https://picsum.photos/seed/esteban-vindex/100/100" alt="Esteban" />
+                    <AvatarFallback className="bg-primary/5 text-primary font-bold">ES</AvatarFallback>
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-56 mt-2" align="end" forceMount>
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-bold leading-none">Jane Doe</p>
+                    <p className="text-sm font-bold leading-none">Esteban</p>
                     <p className="text-xs leading-none text-muted-foreground">Nivel: A1 Principiante</p>
                   </div>
                 </DropdownMenuLabel>

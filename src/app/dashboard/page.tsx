@@ -16,13 +16,13 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-10 animate-in fade-in duration-500">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-bold font-headline">¡Bienvenida, Jane!</h1>
+          <h1 className="text-4xl font-bold font-headline text-primary">¡Bienvenido, Esteban!</h1>
           <p className="text-muted-foreground text-lg">Tu viaje con el inglés va genial. ¡Sigue así!</p>
         </div>
-        <Badge variant="outline" className="w-fit text-primary border-primary px-4 py-1 text-lg">
+        <Badge variant="outline" className="w-fit text-accent border-accent px-4 py-1 text-lg font-bold">
           Nivel Actual: Principiante A1
         </Badge>
       </div>
@@ -54,9 +54,9 @@ export default function DashboardPage() {
       <div className="grid md:grid-cols-3 gap-8">
         {/* Achievements Section */}
         <div className="md:col-span-1 space-y-6">
-          <Card className="border-blue-100">
+          <Card className="border-blue-100 shadow-sm">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-xl">
+              <CardTitle className="flex items-center gap-2 text-xl font-headline">
                 <Trophy className="w-5 h-5 text-accent" /> Logros Obtenidos
               </CardTitle>
             </CardHeader>
@@ -83,20 +83,20 @@ export default function DashboardPage() {
 
         {/* Story Progress Section */}
         <div className="md:col-span-2 space-y-6">
-          <h2 className="text-2xl font-bold font-headline flex items-center gap-2">
+          <h2 className="text-2xl font-bold font-headline flex items-center gap-2 text-primary">
             Continuar Aprendiendo
           </h2>
           <div className="space-y-4">
             {STORIES.map((story) => {
               const isCompleted = story.id === 'the-new-neighbor'; 
               return (
-                <Card key={story.id} className={`overflow-hidden border-blue-100 ${isCompleted ? 'bg-green-50/20' : ''}`}>
-                  <CardContent className="p-0 flex items-center gap-6 pr-6">
-                    <div className="relative w-32 h-32 shrink-0">
-                      <Image src={story.thumbnail} alt={story.title} fill className="object-cover" />
+                <Card key={story.id} className={`overflow-hidden border-blue-100 group hover:border-primary/50 transition-colors ${isCompleted ? 'bg-green-50/20' : ''}`}>
+                  <CardContent className="p-0 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 pr-6">
+                    <div className="relative w-full sm:w-32 h-32 shrink-0">
+                      <Image src={story.thumbnail} alt={story.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                     </div>
-                    <div className="flex-1 space-y-1">
-                      <div className="flex items-center justify-between">
+                    <div className="flex-1 space-y-1 p-4 sm:p-0 w-full text-center sm:text-left">
+                      <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
                         <h3 className="font-bold text-lg">{story.title}</h3>
                         {isCompleted && (
                           <Badge variant="secondary" className="bg-green-100 text-green-700 hover:bg-green-100 border-green-200">
@@ -105,13 +105,13 @@ export default function DashboardPage() {
                         )}
                       </div>
                       <p className="text-sm text-muted-foreground line-clamp-1">{story.description}</p>
-                      <div className="flex items-center gap-4 pt-2">
+                      <div className="flex items-center justify-center sm:justify-start gap-4 pt-2">
                         <Link href={`/stories/${story.id}`}>
-                          <Button size="sm" variant={isCompleted ? "outline" : "default"}>
+                          <Button size="sm" variant={isCompleted ? "outline" : "default"} className="rounded-full px-6">
                             {isCompleted ? "Repetir Historia" : "Continuar"}
                           </Button>
                         </Link>
-                        <span className="text-xs text-muted-foreground">Nivel {story.level}</span>
+                        <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Nivel {story.level}</span>
                       </div>
                     </div>
                   </CardContent>

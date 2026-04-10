@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -21,9 +20,9 @@ import Link from "next/link";
 
 export default function ProfilePage() {
   const user = {
-    name: "Estudiante Vindex",
-    email: "estudiante@vindex.com",
-    photoUrl: "https://picsum.photos/seed/user-vindex/200/200",
+    name: "Esteban",
+    email: "esteban@vindex.com",
+    photoUrl: "https://picsum.photos/seed/esteban-vindex/200/200",
     level: "Principiante A1",
     joinedDate: "Marzo 2024",
     stats: {
@@ -46,7 +45,7 @@ export default function ProfilePage() {
         <div className="shrink-0 flex justify-center md:block">
           <Avatar className="h-24 w-24 md:h-32 md:w-32 border-4 border-white shadow-xl">
             <AvatarImage src={user.photoUrl} alt={user.name} />
-            <AvatarFallback className="text-2xl md:text-3xl font-bold bg-accent text-accent-foreground">EV</AvatarFallback>
+            <AvatarFallback className="text-2xl md:text-3xl font-bold bg-accent text-accent-foreground">ES</AvatarFallback>
           </Avatar>
         </div>
         
